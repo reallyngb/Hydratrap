@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HydraTrap — Threat Intelligence Console</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <h1><span>Hydra</span>Trap — Threat Intelligence Console</h1>
+  <div><span class="status-dot"></span><span style="font-family: var(--font-mono); color: var(--text-dim);">LIVE</span></div>
+</div>
+
+<div class="kpi-strip">
+  <div class="kpi"><div class="label">Sessions Captured</div><div class="value" id="kpiSessions">—</div></div>
+  <div class="kpi alert"><div class="label">Alerts Raised</div><div class="value" id="kpiAlerts">—</div></div>
+  <div class="kpi"><div class="label">Unique Source IPs</div><div class="value" id="kpiIps">—</div></div>
+  <div class="kpi"><div class="label">Services Active</div><div class="value" id="kpiServices">3</div></div>
+</div>
+
+<div class="grid">
+  <div style="display:flex; flex-direction:column; gap:16px;">
+    <div class="panel">
+      <h2>Recent Sessions <span style="float:right; color:var(--text-dim); text-transform:none;">click a row to replay</span></h2>
+      <div class="body" style="padding:0;">
+        <table id="sessionsTable">
+          <thead><tr><th>Source IP</th><th>Service</th><th>Started</th><th>Duration</th><th>Auth</th></tr></thead>
+          <tbody><tr><td colspan="5" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Alerts</h2>
+      <div class="body" style="padding:0;">
+        <table id="alertsTable">
+          <thead><tr><th>Severity</th><th>Rule</th><th>Description</th><th>Confidence</th><th>Time</th></tr></thead>
+          <tbody><tr><td colspan="5" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Sessions by Service</h2>
+      <div class="body"><canvas id="serviceChart" height="90"></canvas></div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:16px;">
+    <div class="panel">
+      <h2>MITRE ATT&amp;CK Heatmap</h2>
+      <div class="body">
+        <div class="mitre-grid" id="mitreGrid"><div class="empty-state">Loading…</div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Top Credentials Attempted</h2>
+      <div class="body two-col">
+        <div>
+          <div style="color:var(--text-dim); font-size:11px; text-transform:uppercase; margin-bottom:6px;">Usernames</div>
+          <div id="topUsernames" class="empty-state">Loading…</div>
+        </div>
+        <div>
+          <div style="color:var(--text-dim); font-size:11px; text-transform:uppercase; margin-bottom:6px;">Passwords</div>
+          <div id="topPasswords" class="empty-state">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Top Source IPs</h2>
+      <div class="body" id="topIps"><div class="empty-state">Loading…</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="replayModal">
+  <div class="content">
+    <span class="close" onclick="closeReplay()">✕ close</span>
+    <h3 style="margin-top:0; font-family: var(--font-mono);">Session Replay</h3>
+    <div id="replayBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

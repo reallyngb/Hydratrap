@@ -1,0 +1,12 @@
+name: bruteforce_same_ip
+description: >
+  More than 20 failed login attempts from the same source IP within a
+  60 second window — indicates automated credential attack tooling
+  (Hydra, Medusa) rather than a human mistyping a password.
+severity: high
+condition:
+  metric: failed_logins
+  operator: gte
+  threshold: 20
+  window_seconds: 60
+mitre: credential_stuffing

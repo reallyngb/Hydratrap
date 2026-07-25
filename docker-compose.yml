@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hydratrap
+      POSTGRES_PASSWORD: hydratrap_dev_only
+      POSTGRES_DB: hydratrap
+    volumes:
+      - hydratrap_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hydratrap"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  hydratrap:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://hydratrap:hydratrap_dev_only@postgres:5432/hydratrap
+      HYDRATRAP_HOSTNAME: prod-web-03
+    ports:
+      - "2222:2222"   # fake SSH
+      - "2121:2121"   # fake FTP
+      - "8080:8080"   # fake HTTP
+      - "8000:8000"   # real API + dashboard (/dashboard)
+    volumes:
+      - hydratrap_logs:/app/logs
+
+volumes:
+  hydratrap_pgdata:
+  hydratrap_logs:

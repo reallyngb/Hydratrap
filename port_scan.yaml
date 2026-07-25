@@ -1,0 +1,12 @@
+name: rapid_multi_service_touch
+description: >
+  Same source IP connects to 3 or more distinct fake services within a
+  30 second window — consistent with an automated port/service scan
+  (Nmap, Masscan) rather than a targeted, single-service attack.
+severity: medium
+condition:
+  metric: services_touched
+  operator: gte
+  threshold: 3
+  window_seconds: 30
+mitre: port_scan

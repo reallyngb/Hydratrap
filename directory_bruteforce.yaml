@@ -1,0 +1,12 @@
+name: http_directory_bruteforce
+description: >
+  15 or more HTTP requests to distinct paths from the same source IP
+  within a 20 second window — consistent with Gobuster/Dirsearch/Nikto
+  style wordlist scanning.
+severity: medium
+condition:
+  metric: http_requests_in_window
+  operator: gte
+  threshold: 15
+  window_seconds: 20
+mitre: directory_bruteforce

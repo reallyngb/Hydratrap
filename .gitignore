@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.db
+hydratrap.db
+tests/_test.db
+logs/*.log
+config/ssh_host_key
+.env
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
